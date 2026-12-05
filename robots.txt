@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://yourdomain.com/sitemap.xml
+Sitemap: https://ubaidgillstudio-oss.github.io/Ubaid-Gill-Services/sitemap.xml
