@@ -343,6 +343,16 @@ footer nav.flinks a{padding:0;border-top:0}
 .ck a{color:var(--accent)}
 .flegal{margin:34px 0 0;padding-top:20px;border-top:1px solid rgba(128,140,170,.3);text-align:center;font-size:13.5px}
 .flegal a,.flegal .lk{color:inherit;font-size:13.5px;text-decoration:underline;margin:0 6px}
+
+/* ===== v10: new footer layout ===== */
+.ft .ftbtn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;margin-top:16px;text-decoration:none}
+.ft .soc{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.ft .ftc a{display:flex;align-items:center;gap:10px;overflow-wrap:anywhere}
+.ft .ftc svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ft .ftlk{display:block;background:none;border:0;padding:0;margin:0;font:inherit;color:var(--text);text-align:left;cursor:pointer}
+.ft .ftlk:hover{color:var(--accent)}
+.ft .flinks a,.ft .ftlk{padding:4px 0}
+@media(min-width:761px){.fcols.ft{grid-template-columns:1.5fr 1fr 1fr 1.3fr;gap:40px}}
 </style>
 </head>
 <body>
@@ -496,20 +506,22 @@ footer nav.flinks a{padding:0;border-top:0}
 </main>
 
 <footer id="contact"><div class="wrap">
- <div class="fcta">
-  <h2>Ready to start your project?</h2>
-  <p class="tiny" style="margin:8px 0 26px;font-size:16px">Message me on Business WhatsApp. I read every message myself.</p>
-  <a class="btn wa" data-wa href="#contact"><svg class="waic" viewBox="0 0 24 24" aria-hidden="true"><use href="#waPath"/></svg>Chat on WhatsApp</a>
- </div>
- <div class="fcols">
+ <div class="fcols ft">
   <div class="fbrand">
    <div class="fbn"><img id="footLogo" alt="Ubaid Gill Services logo" width="56" height="56"><h3>Ubaid Gill Services</h3></div>
    <p class="tiny">Design, web, data and video, direct with Ubaid. Every project starts with a conversation.</p>
+   <a class="btn ftbtn" href="#order">Place an order</a>
+   <div class="soc" id="soc"></div>
   </div>
-  <nav class="flinks" aria-label="Quick links"><h3>Quick Links</h3><a href="#top">Home</a><a href="#services">Services</a><a href="#portfolio">Portfolio</a><a href="#about">About</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
-  <div><h3>Social</h3><div class="soc" id="soc"></div></div>
+  <nav class="flinks" aria-label="Quick links"><h3>Quick Links</h3><a href="#top">Home</a><a href="#services">Services</a><a href="#portfolio">Portfolio</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a></nav>
+  <div class="flinks"><h3>About</h3><a href="#about">About us</a><a href="terms.html">Terms and Conditions</a><a href="privacy.html">Privacy Policy</a><button class="lk ftlk" id="ckOpen" type="button">Cookie settings</button></div>
+  <div class="flinks ftc"><h3>Contact us</h3>
+   <a href="mailto:ubaidgillservices@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>ubaidgillservices@gmail.com</a>
+   <a data-wa href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.3 18.8z"/></svg>Chat on WhatsApp</a>
+   <a href="#order"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Place an order on the website</a>
+  </div>
  </div>
- <p class="tiny flegal">© 2026 Ubaid Gill Services · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms and Conditions</a> · <button class="lk" id="ckOpen" type="button">Cookie settings</button></p>
+ <p class="tiny flegal">© 2026 Ubaid Gill Services. All rights reserved.</p>
 </div></footer>
 
 <div class="ck" id="ck" role="dialog" aria-label="Cookie choice" hidden>
@@ -629,10 +641,10 @@ footer nav.flinks a{padding:0;border-top:0}
    ========================================================================== */
 const CONFIG = {
   // ← PASTE: your WhatsApp Business number, digits only, with country code, no + and no leading 0. Example: 447000000000
-  whatsapp: "",
+  whatsapp: "923200696469",
 
   // ← PASTE: your official page links (full https:// addresses). Icons with an empty link stay visible and show a polite message.
-  social: { facebook: "", instagram: "", youtube: "", tiktok: "", whatsapp: "", linkedin: "", x: "", behance: "", dribbble: "", pinterest: "", github: "", fiverr: "", upwork: "" },
+  social: { facebook: "https://www.facebook.com/share/19sD5pCpCB", instagram: "https://www.instagram.com/ubaidgillservices", youtube: "", tiktok: "", whatsapp: "https://whatsapp.com/channel/0029Vb9PJlx6LwHlB77NTw0i", linkedin: "", x: "", behance: "", dribbble: "", pinterest: "", github: "", fiverr: "", upwork: "" },
 
   // ← PASTE: your real website address (used by the Share button). Leave empty to use the current address.
   siteUrl: "https://ubaidgillstudio-oss.github.io/Ubaid-Gill-Services/",
@@ -794,6 +806,9 @@ $("soc").innerHTML = Object.keys(SOC).map(k => {
   const ok = /^https:\/\//i.test(CONFIG.social[k] || "");
   return `<a style="--c:${BRAND[k] || "#1769ff"}" class="${DARKISH.includes(k) ? "dk" : ""}" href="${ok ? esc(CONFIG.social[k]) : "#contact"}" ${ok ? 'target="_blank" rel="noopener noreferrer"' : 'data-empty="1"'} aria-label="${SOC[k][0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${SOC[k][1]}</svg></a>`;
 }).join("");
+/* On phones, open social links in the same tab so the phone can jump straight into the Instagram, Facebook or WhatsApp app. */
+(function(){ const phone = window.matchMedia("(max-width:760px)").matches || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  if (phone) $("soc").querySelectorAll('a[target="_blank"]').forEach(a => { a.removeAttribute("target"); a.removeAttribute("rel") }) })();
 $("soc").addEventListener("click", e => { const a = e.target.closest("a[data-empty]"); if (a) { e.preventDefault(); toast("This page link is not added yet. Please message me on WhatsApp.") } });
 
 $("svcGrid").innerHTML = SERVICES.filter(s => !s.hidden).map(s =>
